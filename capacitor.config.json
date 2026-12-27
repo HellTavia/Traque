@@ -1,0 +1,8 @@
+{
+  "appId": "fr.flo.traque",
+  "appName": "Traque",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0d1117"
+  }
+}

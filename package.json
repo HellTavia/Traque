@@ -1,0 +1,36 @@
+{
+  "name": "traque",
+  "private": true,
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "description": "Cache-cache / chasse à l'homme GPS avec positions approximatives",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test test/*.test.js",
+    "postinstall": "node scripts/patch-plugins.js",
+    "android": "node scripts/check-config.js && npm run build && npx cap sync android",
+    "apk": "npm run android && node scripts/apk.js",
+    "deploy": "node scripts/check-config.js && vite build && firebase deploy --only hosting,database",
+    "check-config": "node scripts/check-config.js"
+  },
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "^1.3.2",
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "firebase": "^13.4.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
+    "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
